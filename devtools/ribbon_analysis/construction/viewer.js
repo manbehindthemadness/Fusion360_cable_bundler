@@ -93,6 +93,7 @@
       const local=stage.scene.some(o=>o.space==="local");
       el("mode").textContent=local?"LOCAL primitive · millimeters":"WORLD placement · millimeters";
       el("notice").textContent=(local?"Local primitive at its construction origin; connector targets are intentionally absent. ":"")+(stage.details.partial_construction?"Partial assembly view; not a complete ribbon output. ":"")+(stage.details.geometry_notice||"")+(stage.basis==="reconstructed"?" Reconstructed from saved data; original construction decisions were not recorded.":stage.basis==="unavailable"?" This stage has no recorded geometry.":" Recorded event; acceptance applies only to its original stated checks.");
+      if(stage.details.display_explanation)el("notice").textContent=stage.details.display_explanation;
       describe();draw();if(notify)bridge();
     }
     function describe() {
@@ -127,11 +128,12 @@
         function render(object,ghost) {
           const old=index?all[index-1].scene.find(o=>o.feature===object.feature):null;
           const changed=!old||!same(old.paths,object.paths), definition=definitions[object.feature];
-          const color=ghost?"#6c798c66":object.feature===selected?"#f0a2ff":stage.status==="rejected"?"#ff858b":changed?"#ffbd70":"#82b9ed";
+          const rgb=object.details.display_color, explicit=Array.isArray(rgb)&&rgb.length===3&&rgb.every(v=>Number.isInteger(v)&&v>=0&&v<=255)?"#"+rgb.map(v=>Number(v).toString(16).padStart(2,"0")).join(""):null;
+          const color=ghost?"#6c798c66":object.feature===selected?"#f0a2ff":stage.status==="rejected"?"#ff858b":explicit||(changed?"#ffbd70":"#82b9ed");
           if(!ghost&&["fold","straight"].includes(definition.kind)&&object.paths.length===3){const left=object.paths[0],right=object.paths[2];for(let i=0;i<Math.min(left.length,right.length)-1;i++){const vertices=[left[i],left[i+1],right[i+1],right[i]];context.beginPath();vertices.forEach((p,k)=>{const q=project(p);if(k)context.lineTo(...q);else context.moveTo(...q);});context.closePath();context.fillStyle=color+"25";context.fill();}}
           object.paths.forEach(path=>line(path,color,ghost?1:object.feature===selected?2.5:1.4,ghost?[4,4]:[]));
           if(!ghost&&el("frames").checked&&object.frame){const f=object.frame,span=fit.extent*.045;line([f.origin,f.origin.map((v,k)=>v+f.forward[k]*span)],"#ff8e8e",2);line([f.origin,f.origin.map((v,k)=>v+f.across[k]*span)],"#8ae8af",2);}
-          if(!ghost&&object.paths.length){const q=project(object.paths[0][0]);context.fillStyle=color;context.font="11px system-ui";if(object.feature===selected||definition.kind==="target")context.fillText(definition.label,q[0]+5,q[1]-5);}
+          if(!ghost&&object.paths.length){const q=project(object.paths[0][0]);context.fillStyle=color;context.font="11px system-ui";if(object.feature===selected||definition.kind==="target"||object.details.label_visible===true)context.fillText(definition.label,q[0]+5,q[1]-5);}
         }
         previous.forEach(o=>render(o,true));current.forEach(o=>render(o,false));
         context.fillStyle="#9cacc2";context.font="10px system-ui";context.fillText(`${(fit.extent/zoom).toFixed(2)} mm view span`,10,box.height-9);

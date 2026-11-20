@@ -20,6 +20,7 @@ from cable_bundler.routing.geometry import Vector3
 from ..graphics import draw_lines, draw_text
 from ..palette_layout import LayoutIncoming
 from .journal import load
+from .orientation import illustrate
 from .resources import budget
 
 
@@ -128,7 +129,7 @@ class Viewer:
         Validate bounded evidence and empty component ownership before any display mutation.
         """
         self.component, self.document_id = component, document_id
-        self.packet = load(journal)
+        self.packet = illustrate(load(journal))
         self.run_id = self.packet["header"]["run_id"]
         attribute = component.attributes.itemByName("ribbonConstruction", "run")
         if attribute is None or attribute.value != self.run_id:
@@ -208,6 +209,15 @@ class Viewer:
                 if stage["status"] == "rejected"
                 else (110, 180, 240)
             )
+            explicit = item["details"].get("display_color")
+            if (
+                identifier != selected
+                and stage["status"] != "rejected"
+                and isinstance(explicit, (list, tuple))
+                and len(explicit) == 3
+                and all(type(value) is int and 0 <= value <= 255 for value in explicit)
+            ):
+                color = (int(explicit[0]), int(explicit[1]), int(explicit[2]))
             for ordinal, path in enumerate(item["paths"]):
                 draw_lines(
                     new_group,
@@ -232,14 +242,16 @@ class Viewer:
                     identifier + " +width direction",
                 )
             if item["paths"] and (
-                identifier == selected or self.packet["features"][identifier]["kind"] == "target"
+                identifier == selected
+                or self.packet["features"][identifier]["kind"] == "target"
+                or item["details"].get("label_visible") is True
             ):
                 point = Vector3(*item["paths"][0][0])
                 draw_text(
                     new_group,
                     self.packet["features"][identifier]["label"],
                     point,
-                    (235, 235, 245),
+                    color if item["details"].get("label_visible") is True else (235, 235, 245),
                     1.0,
                 )
                 new_group.item(

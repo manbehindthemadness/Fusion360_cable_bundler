@@ -18,6 +18,22 @@ original idle document and press Play or navigate manually. The browser returns
 to the last native-confirmed stage after a pause. Valid acknowledgements clear
 the pause message. Changed/deleted ownership, source drift, API and resource
 failures remain latched; repeated requests preserve the first error unchanged.
+When a frozen stage contains the recorded bridge pose and both transported widths,
+both displays add labeled schematic arrows: red intermediate heading, blue
+transported A width, orange transported B width and green normalized width
+bisector. The bridge-step explanation shows A → intermediate orientation → B,
+identifies the handle-derived heading and states that this is a construction
+choice whose displayed position is a reference, not a required waypoint or a
+feasibility guarantee. Arrow lengths differ only to separate labels; directions
+use the recorded values. Missing orientation history is not invented.
+
+The shared `orientation.illustrate` function produces a detached presentation
+packet for HTML export and native display. Original journal bytes, route objects,
+measurement fields and step numbers remain intact. Added guide features explicitly
+identify derived illustration provenance, have no material interval and cannot
+be mistaken for new observed route geometry. Existing feature/object/point limits
+still apply. In the retained E origin replay the illustration is at step 003;
+steps 017/018 keep their existing identities.
 Four synchronized views show isometric, XY, XZ and YZ projections. Drag the
 isometric view to orbit, wheel to zoom, and use Fit/reset to restore the camera.
 The selected feature is pink; new or changed geometry is orange; rejected-stage

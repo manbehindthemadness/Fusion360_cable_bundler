@@ -8,6 +8,7 @@ import hashlib
 from pathlib import Path
 
 from .journal import load
+from .orientation import illustrate
 from .records import canonical
 
 
@@ -19,7 +20,7 @@ def export(journal_path: Path, destination: Path) -> Path:
     the data script. The viewer inserts labels with textContent, never innerHTML.
     Existing artifacts are never replaced.
     """
-    packet = load(journal_path)
+    packet = illustrate(load(journal_path))
     packet["fingerprint"] = hashlib.sha256(journal_path.read_bytes()).hexdigest()
     directory = Path(__file__).parent
     data = canonical(packet).replace("&", "\\u0026").replace("<", "\\u003c").replace(">", "\\u003e")

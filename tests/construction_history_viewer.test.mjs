@@ -37,13 +37,13 @@ async function main() {
     if (!elements.has(id)) elements.set(id, new Element(id));
     return elements.get(id);
   };
-  const object = {feature:"F1", space:"world", paths:[[[0,0,0],[2,1,0]]], frame:null, material_mm:[0,2], details:{}};
+  const object = {feature:"F1", space:"world", paths:[[[0,0,0],[2,1,0]]], frame:null, material_mm:[0,2], details:{display_color:[86,180,233],label_visible:true}};
   get("packet").textContent = JSON.stringify({
     fingerprint:"a".repeat(64),
     header:{run_id:"controller unit test", provenance:{}},
     features:{F1:{id:"F1", label:"Fold 1", kind:"fold", parents:[], source:"test:primitive"}},
     steps:[
-      {index:0, title:"input", phase:"input", status:"reference", basis:"observed", scene:[object], details:{}},
+      {index:0, title:"input", phase:"input", status:"reference", basis:"observed", scene:[object], details:{display_explanation:"Shared orientation: reference, not a waypoint"}},
       {index:1, title:"local primitive", phase:"primitive", status:"reference", basis:"reconstructed", scene:[{...object, space:"local", paths:[[[0,0,0],[20,0,0]]]}], details:{focus:"F1"}},
       {index:2, title:"failed correction", phase:"correction", status:"rejected", basis:"observed", scene:[object], details:{}}
     ]
@@ -71,6 +71,8 @@ async function main() {
   const viewer = browserWindow.constructionViewer;
   assert.ok(viewer, get("error").textContent);
   assert.equal(viewer.state().index,0);
+  assert.equal(get("iso").context.strokeStyle,"#56b4e9","Illustration colors are consistent across stage redraws");
+  assert.match(get("notice").textContent,/reference, not a waypoint/);
   assert.ok(viewer.state().painted.every(value=>value==="0"));
   const initialSpan=get("iso").lastText;
   get("auto_zoom").checked=false;
