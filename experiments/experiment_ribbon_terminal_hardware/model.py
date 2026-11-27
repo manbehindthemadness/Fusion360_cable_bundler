@@ -51,16 +51,15 @@ class Dimensions:
     @classmethod
     def scaled(cls, source: TargetPose) -> Dimensions:
         """
-        Freeze trial defaults from the unchanged joined-profile width and conductor diameter.
+        Size the default box from the actual joined-profile width and height.
 
-        Width is profile width plus one diameter per side, height three diameters,
-        depth one profile width and clearance one quarter diameter. These declared
-        prototype values are not fitted to a route or presented as real hardware.
+        Width adds one ribbon height per side, height is twice the ribbon height,
+        and depth is one ribbon width. Use these as the occupied envelope itself.
         """
         target = Targets.capture(source)
-        diameter = target.diameter_mm
-        profile_width = (target.lines + 0.2) * diameter
-        return cls(profile_width + 2 * diameter, 3 * diameter, profile_width, diameter / 4)
+        profile_height = target.diameter_mm
+        profile_width = (target.lines + 0.2) * profile_height
+        return cls(profile_width + 2 * profile_height, 2 * profile_height, profile_width)
 
 
 @dataclass(frozen=True)

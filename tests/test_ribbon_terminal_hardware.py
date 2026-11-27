@@ -14,6 +14,7 @@ from devtools.ribbon_analysis.contracts import Targets
 from experiments.experiment_ribbon_fold_route.geometry import FoldRoute, PlacedPiece, Pose, Straight
 from experiments.experiment_ribbon_fold_route.primitives import fold
 from experiments.experiment_ribbon_terminal_hardware.check import inspect
+from experiments.experiment_ribbon_terminal_hardware.gate import Gate
 from experiments.experiment_ribbon_terminal_hardware.model import Box, Dimensions, Hardware
 
 
@@ -43,6 +44,29 @@ def _straight(x: float, y: float, z: float, length: float) -> PlacedPiece:
     return PlacedPiece(
         Pose(Vector3(x, y, z), Vector3(1, 0, 0), Vector3(0, 1, 0)), Straight(length), "test"
     )
+
+
+@pytest.mark.parametrize(("lines", "diameter"), ((1, 0.75), (10, 0.5)))
+def test_terminal_gate_uses_exact_scaled_box_bounds(lines: int, diameter: float) -> None:
+    """
+    Apply the sizing rule to both occupied envelopes, including for one conductor.
+    """
+    original = _primitives((_straight(0, 0, 0, 10),))
+    route = replace(original, targets=replace(original.targets, lines=lines, diameter_mm=diameter))
+
+    def checkpoint() -> None:
+        """Allow deterministic gate creation without resource monitoring."""
+
+    gate = Gate(route.targets, checkpoint, [].append)
+    width = 2 * route.half_width_mm
+    for box in gate.hardware.boxes:
+        depth_span, width_span, height_span = box.bounds
+        half_connector_width = width / 2 + diameter
+        assert (depth_span.low, depth_span.high) == pytest.approx((-width, 0))
+        assert (width_span.low, width_span.high) == pytest.approx(
+            (-half_connector_width, half_connector_width)
+        )
+        assert (height_span.low, height_span.high) == pytest.approx((-diameter, diameter))
 
 
 def test_straight_approach_keeps_both_intended_mating_faces() -> None:

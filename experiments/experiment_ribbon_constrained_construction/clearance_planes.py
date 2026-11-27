@@ -8,6 +8,7 @@ guide kinematics only; independent complete occupied-material checks remain fina
 from __future__ import annotations
 
 from dataclasses import dataclass
+from enum import Enum
 from typing import Callable
 
 from cable_bundler.routing.geometry import Vector3, cross, dot, unit
@@ -18,6 +19,15 @@ from experiments.experiment_ribbon_terminal_hardware.model import Box, Hardware,
 
 from .envelopes import axes
 from .waypoints import Hinges
+
+
+class Guidance(Enum):
+    """
+    Separate preservation of clear geometry from uncommitted overlap restoration.
+    """
+
+    PRESERVE = "preserve"
+    RESTORE = "restore"
 
 
 @dataclass(frozen=True)
@@ -87,18 +97,30 @@ def select(
     hardware: Hardware,
     values: tuple[float, ...],
     checkpoint: Callable[[], None],
+    *,
+    policy: Guidance = Guidance.PRESERVE,
 ) -> Selection:
     """
-    Keep at most thirteen closest already-separated intrinsic material/hardware planes.
+    Keep thirteen intrinsic relations under an explicit preservation or restoration policy.
 
     Immediate neighbors are omitted from guidance only, never final contact.
     A baseline projection within1e-8mm below zero retains that arithmetic bound
     as its reference, rather than declaring physical penetration or extra slack.
-    Larger conservative overlaps stay explicitly unsupported. The allowance is
+    Preservation leaves larger conservative overlaps explicitly unsupported. The allowance is
     an internal projection-consistency guard, not physical acceptance tolerance.
+
+    Restoration includes overlaps and targets half their current bound deficit,
+    with deepest deficits first. These negative intermediate targets are planning
+    continuation only, never physical clearance acceptance. Up to eight hinges
+    are allowed for that policy; the original six-hinge preservation stays intact.
+    Both policies preserve the current bound within the1e-8mm arithmetic guard:
+    demanding improvement of fixed mating-cap rounding can contradict exact caps.
     """
-    if hardware.targets != model.original.targets or len(model.folds) > 6:
-        raise ValueError("Use matching fixed hardware and at most six material hinges")
+    if not isinstance(policy, Guidance):
+        raise ValueError("Supply an explicit material guidance policy")
+    maximum = 8 if policy is Guidance.RESTORE else 6
+    if hardware.targets != model.original.targets or len(model.folds) > maximum:
+        raise ValueError("Use matching fixed hardware and a bounded material hinge count")
     route = model.route(values)
     if route is None:
         raise ValueError("Clearance guidance requires nonempty complete material")
@@ -137,10 +159,11 @@ def select(
             unsupported.append(name)
             return
         gap, plane = max(choices, key=lambda item: item[0])
-        if gap < -1e-8:
+        if gap < -1e-8 and policy is Guidance.PRESERVE:
             unsupported.append(name)
             return
-        plane = Plane(model, name, plane.first, plane.second, obstacle, plane.axis, min(0.0, gap))
+        minimum = gap / 2 if policy is Guidance.RESTORE and gap < -1e-8 else min(0.0, gap)
+        plane = Plane(model, name, plane.first, plane.second, obstacle, plane.axis, minimum)
         candidates.append((gap, plane))
 
     for first, piece in enumerate(pieces):

@@ -402,3 +402,602 @@ ALL relations, without changing solver behavior. Ruff check/format and six chang
 code/runner IDE inspections clear. Historical3395solver source archived before
 strategy extraction; old receipts unchanged. Production/selected361/852unchanged.
 Receipts: artifacts/verification/resume3396/. Goal2979 remains unachieved.
+# Intermediate-frame reachability diagnostic3407
+
+`frame_reachability.py` tests one necessary condition before physical acceptance:
+whether the fixed endpoints can be connected with nonnegative straight lengths
+on a retained algebraic bend branch. It reuses `reduced_joints.kinematics.Joint`
+and `moved`; it does not add guessed rotation roots or independent fold-sign fixes.
+For each frame, a three-dimensional nonnegative least-squares projection enumerates
+at most26 supports for five straight slots, with original-coordinate KKT checks.
+The unique projection residual supplies the gradient of half squared closure gap;
+six centered1e-5radian probes differentiate the exact re-factorization at fixed
+optimal lengths. At most four residual-directed frame updates/two halvings each
+are allowed, capped at0.2radians per update. Branch/count changes decline explicitly.
+The first ordered-cap-closed route stops this phase for independent auditing.
+This does not optimize clearance or full material length and is not a completed
+generalized routing solution. Internal rank/KKT/difference gates are arithmetic
+dependencies; the existing tighter mating-frame check is required by contact proofs.
+
+ONE retained E step018 branch1,0 diagnostic completed under the frozen scope in
+`artifacts/verification/resume3407/`: two updates/two proposals/78 active supports,
+no halvings or work/time exhaustion. Shared-frame change0.516299degrees removed
+an initial closest positional gap0.200173mm. The32.817766mm complete route closes
+caps at1.3144e-14mm; sampled material metric error4.44e-16. Geometry.024781CPU/
+.024786wall; separate contact.074148CPU/.074152wall. These timings include the
+recording done inside each phase but exclude startup/archive/export and the final
+sampled material check. Combined named phases.098929CPU, below.4target. Minimum
+actual free61%, maximum sampled localRSS26800KiB; source pins matched.
+
+Self-contact FAILED:425 pairs found an occupied-material inverse-map witness
+between piece2/5, ordered straight slots S2/S4 (bridge after F2 and final arrival
+straight). Hardware audit unattempted after contact rejection. No native BRep,
+fresh-input or full-qualification credit;0accepted/1examined retained layout.
+Original raw observations and failure remain immutable. Display-only capture
+copies observed chronology and adds the measured witness as stage010; same owned
+Fusion viewer/component reused, preceding current scene archived, existing hidden
+comparison retained. No solver module loaded into Fusion. The underlying phase
+establishes that the frame variable can remove this reachability obstruction;
+it has not established a collision-free outlier repair. No second trial scheduled.
+
+Eleven focused analytical tests passed, including cone projection with dependent
+columns, exact geometric sensitivity, stop propagation and no physical acceptance
+from closure. New module/test and the two artifact runners passed Ruff/format/IDE
+checks. Native frozen failure capture was inspected; all four canvases paint.
+
+## Distinct positional guide3410
+
+User directed a separate guide waypoint rather than moving the intermediate
+orientation reference. `guide_waypoint.py` introduces `GuideWaypoint(position)`
+with no orientation. `normal_guide` authors a separate point using the minimum
+local-normal translation placing both endpoint centers at least half the occupied
+ribbon width on one side of its plane. This is not connector-envelope clearance.
+The original immutable intermediate frame remains unchanged.
+
+`fit` enforces that position along the central straight between the two retained
+bend groups. Incoming/outgoing travel is nonnegative and projected independently
+with the existing checked cone implementation, at most26 supports per half.
+Central travel is recombined into one continuous chain; no pose reset at an
+unreached waypoint, new folds, branch switches, radius growth or orientation
+adjustments. A0.01mm waypoint gate plus existing analytic-proof mating-frame
+preconditions only permits separate audits; it does not establish physical success.
+
+ONE retained E branch1,0 diagnostic used frozen final3407 orientation and the
+3.225650mm offset guide, with1.2mm endpoint-center margin. Two projections,
+16supports,0.003157CPU/0.003159wall seconds including pre-display journal work.
+Incoming waypoint error3.339768mm, onward projection gap0.975615mm; continuous
+recomposed chain cap error3.194092mm. Positional rejection; contact/hardware audits
+unattempted,0nativeBRep/0fresh/0fullyqualified,0accepted/1retained diagnostic.
+No retry. This fixed bend chain cannot reach this point; no global infeasibility
+claim. Minimum actual free56%, localRSS25264KiB; source pins unchanged.
+
+Four new analytical tests passed after correcting a mating-helper call signature;
+six unchanged reachability tests also passed. Ruff/format and three IDE paths clear.
+Frozen five-stage viewer distinguishes orientation/guide at003 and measured miss
+at004. Same owned scene/persistent host reused; all four canvases painted, capture
+inspected, restoredstep001. Artifacts: `artifacts/verification/resume3410/`.
+
+## Waypoint-first bend construction3411
+
+User authorized deriving bends after positional subdivision. New unselected
+`waypoint_construction.py` constructs A-to-guide and guide-to-B boundaries before
+factoring rotations. The guide position and original intermediate tangent/width
+remain fixed. Each stage derives a chord heading and bisects transported endpoint
+widths, then considers its exact algebraic rotation branches. These two internal
+stage frames are construction choices, not extra positional waypoints. No angle
+grid, saved-route initialization, radius growth or frame-refinement loop runs.
+At most8 branches/8 folds/10 projections/260 active supports are permitted.
+The shortest observed closed projection is selected per stage; if none closes,
+minimum residual is retained as diagnostic. This is not global length optimality.
+The existing distinct-waypoint fit recomposes one continuous complete chain.
+
+ONE retained E diagnostic: same3410 waypoint and final3407 intermediate frame,
+8branches/8folds/260supports, selected roots(1,1)/(0,1). Both stages and complete
+caps close; waypoint error1.2561e-15mm, caperror8.3791e-15mm, length24.569960mm.
+Geometry.072477CPU/.072812wall including observed branch capture; independent
+self-contact/hardware.052695CPU/.053129wall, combined named CPU.125172<.4target.
+Startup/source freeze/archive/export/native graphics and full material/native
+qualification excluded. Minimum actual free55%, localRSS27264KiB, pins matched.
+Self-contact SEPARATED380pairs. Hardware FAILED after9cells: original occupied
+point in End A clearance proxy, piece4 = ordered straight S3 afterF3. The checker
+stopped at that witness; remaining hardware checks unattempted. This is a declared
+connector proxy, not measured hardware.0accepted/1retained diagnostic;0nativeBRep,
+0fresh inputs,0fullyqualified. No correction/retry followed the first rejection.
+
+Three new analytical tests plus four guide tests passed; after structured-root
+cleanup the three new tests passed again. Ruff/format and five changed Python
+paths clear in IDE. Frozen journal contains15observed stages. Derived16-stage
+display corrects the final raw unresolved label to rejected from the saved
+hardware witness and adds proxy wireframes/strict point marker. Original raw
+evidence unchanged. A separate label-only revision preserves all geometry and
+statuses after observed text overlap; native capture inspected, all4canvases
+painted/nohosterror, same scene and persistent host, restoredstep001. Numerical
+modules not loaded into Fusion. Receipts: `artifacts/verification/resume3411/`.
+
+## User-directed opposite-side guide3412
+
+User explicitly requested moving the guide to the other side after3411's hardware
+rejection. Same solver, A/B poses, profile/radius and final3407 intermediate frame.
+Only guide position changed: negative-normal offset-3.225650mm, signed A/B plane
+distances+5.251300/+1.2mm. Minimum opposite-side translation retains the same1.2mm
+endpoint-center margin. No automatic alternate-side policy was added.
+
+ONE retained E attempt:8branches/8folds/260supports, roots(0,0)/(1,0),36.893736mm.
+Waypoint error1.1173e-14mm/caperror8.9702e-15mm; both stages close. Geometry
+.064643CPU/.064690wall; self-contact.063247CPU/.063301wall, named CPU.127890<.4.
+Self-contact FAILED478pairs: piece1/3 = F1/S2, strict occupied-material interiors
+share the original witness point. Hardware unattempted after self-penetration;
+this does not establish whether the original A-proxy intrusion was removed.
+0accepted/1retained diagnostic,0nativeBRep/0fresh/0fullqualification; no retry.
+Minimum actual free48%, localRSS27552KiB; pins matched. Original3411 remains failed.
+
+Raw15-stage evidence preserved; derived16-stage frozen display marks F1/S2 at016
+and corrects the final raw unresolved label from the recorded penetration result.
+Same owned scene/persistent host reused,4paintedviews/noerrors; native capture
+inspected, restored001. Solver code unchanged; no unit tests repeated. Runner/
+display Ruff/format/IDE clear, source and complete changed-helper diff reviewed.
+Receipts: `artifacts/verification/resume3412/`.
+
+## Clearance before commitment3413
+
+User directed shaking out the planning-order weakness. New unselected
+`clearance_commitment.py` shares the original stage inventory and complete-chain
+fit through extracted `stage_choices`/`combine`; the original `construct` retains
+its closure/length-only policy. The new policy checks exact allocated closed
+stages against themselves and both original connector proxies before eligibility,
+then checks any complete combination before commitment. Memoization applies only
+to that immutable allocated stage, never its entire algebraic root or layout.
+Hardware context uses original A/B targets without changing placed geometry;
+only actual mating frames obtain exemptions. No fictitious guide connector exists.
+Known or unresolved failure prevents commitment; it is not a corrective motion.
+
+Frozen scope: same retained E, negative3412 guide, final3407 orientation and fixed
+targets/profile/radius. At most8branches/16pairs/4complete combinations/468supports,
+shared planning2048contactpairs/512hardwarecells,2wallseconds/.4CPUwarning target;
+independent final audits only for a planning candidate. No continuous clearance-
+guided motion, event freedom, side correction, radius growth or production change.
+
+ONE attempt:8branches, four closed stage proposals (two per half). Both closed
+A-to-guide proposals self-penetrate: roots(0,0), F1/S2,291pairs; roots(0,1), S1/S4,
+135pairs. Thus all four closed-stage combinations are ineligible without checking
+B; zero complete-combination actions/committed candidates/hardware cells/final
+audits. Shared planning426pairs,260supports including inspection-only composition.
+Measured .138897CPU/.138898wall seconds including journal capture, below.4target;
+source pins matched, actualfree>=56%, localRSS<=27904KiB. No numerical retry.
+0accepted/1retained diagnostic,0fresh/nativeBRep/fullyqualified ribbons.
+The failed A allocation is detected before combination; this neither solves E
+nor proves that alternative allocations, guide motion or event mobility cannot.
+
+Inspection-only fallback is87.083125mm, roots(0,1)/(1,1), not the original shortest
+closed3412 pair: its diagnostic fallback key ranks tiny projection residuals even
+for closed stages. No acceptance or compactness credit; no correction run followed.
+Raw16steps retained; derived display adds two original strict contact witnesses at
+steps012/013. Same owned scene/persistent host,4paintedcanvases/noerrors; screenshot
+inspected and restored001. An initial mkdir preparation stop met a precreated empty
+directory before Fusion mutation; reviewed/recorded and reused it, no solve replay.
+Artifacts: `artifacts/verification/resume3413/`.
+
+Six new policy tests plus three construction/four guide tests pass. Decision tests
+explicitly stub closure/contact boundaries, granting no physical geometry credit.
+They cover failed/unresolved stage rejection, complete cross-stage checking,
+global hardware attachment context, shared work pools and cancellation/replay.
+
+## Overlap-inclusive planning3414/3415
+
+User authorized coupling bend placement and clearance. `clearance_planes.select`
+now has explicit `Guidance.PRESERVE` (historical default, zero to six hinges) and
+`RESTORE` (up to eight). Restoration includes negative conservative support gaps
+instead of excluding them. Thirteen worst relations receive half-current-deficit
+targets; already separated relations target zero. These negative intermediate
+targets are numerical continuation, never acceptable output clearance. Immediate
+neighbors/capacity omissions remain final audit responsibilities. Whole-piece
+bounds can overlap without real contact; their magnitudes are not penetration depth.
+
+New unselected `OverlapMotion` shares actual geometry/constraints and nonlinear
+restoration with `ClearanceMotion`. Its least-norm direction uses all six ordered
+cap rows and selected inequalities together, without a competing length objective.
+`planning_restoration.run` separates infeasible numerical state from certified
+output. Four actions,24shared Newton corrections,eight proposal scales,nine support
+scans,16working-set updates/projection;2s wall/.4CPU warning target. It refreshes
+all support relations before advancing any closed numerical state. Candidate
+commitment additionally requires the existing full contact/global hardware Gate.
+This is local restoration of one complete derived chain, not cold route discovery.
+Angles, banks and straight lengths are free; radius, eight-event order, profile and
+A/B targets fixed. Experimental waypoint is NOT hard-constrained during this test.
+
+3414 ONE retained E attempt: original shortest closed3412 chain36.893736mm;
+92relations/13selected,0unsupported/79capacity-omitted. First projection declined,
+no proposals/corrections/audits; .176174CPU/.176199wall. New continuation had asked
+fixed mating caps to improve1e-10mm support rounding, unlike preservation policy.
+3415 reviewed correction preserves the same existing1e-8mm support-consistency
+guard before applying half-gap targets. Analytical regression added; no physical
+acceptance tolerance changed. Original3414 sources/results archived unchanged.
+
+3415 same retained E under newly frozen scope: projection completed, one action,
+two uncommitted proposals, nine corrections, zero closed progress/candidates.
+First nonlinear correction declined at its third correction; second exhausted six.
+No contact/hardware/final audits: neither proposal qualified for them. .934326CPU/
+.935885wall; CPU target missed by.534326s, finite2wall held. Actualfree>=51%, local
+RSS<=29840KiB, pins matched at execution. No further numerical retry followed.
+Across3414/3415: ONE retained independent configuration, two diagnostic attempts,
+0accepted/0nativeBRep/0fresh/0fullyqualified; named-stageCPU1.110500s total.
+
+Saved matrix/delta algebra (no route replay) shows first step.759101 of projected
+delta: predicted cap gap1.31e-14mm versus actual1.176606mm, rotation mismatch
+.027035rad. This identifies poor prediction at the attempted finite step, not a
+proof of an incorrect derivative. Last second-proposal state cap gap.419757mm;
+F1/S2 support overlap worsened.418263->.766528mm while another bound improved.
+Neither loosening dimensional accuracy nor accepting these states is justified.
+Next investigation should validate cap-preserving motion/prediction before more
+route refinement. Exact rows, residuals, axes, coordinates and correction states
+are retained to avoid another blind geometry iteration.
+
+Code review caught an unintended zero-hinge domain exclusion; restored historical
+domain and added regression. This post-run guard-only change does not affect the
+eight-hinge run branch; exact executed source archived3415/executed-sources, with
+original source-check retained. No geometry replay to re-label its result.
+Seven new tests plus three clearance/11history tests pass; six unchanged waypoint
+tests passed earlier. Ruff/format and all seven changed Python paths clear in IDE.
+No broad QA or native construction. Frozen41step display shows both raw proposals
+at007/017 and all correction states, metadata steps hold explicit previous observed
+geometry; final040 rejected-state/041 retained-original comparison. Same owned
+Fusion scene/persistent host,4paintedviews/noerrors, screenshot inspected/restored001.
+Artifacts: `artifacts/verification/resume3414/` and `resume3415/`.
+
+### Bend sequence analytical control (2026-11-21)
+
+Stopped refining preplanned invalid chains after 3415. The new question is
+whether occupied material can constrain the sequence before later events depend
+on it. The first control holds a half turn, bridge, and quarter turn fixed, then
+extends the exit toward an earlier straight. Independent planar geometry puts
+first contact at 3.50 mm; the centerlines meet only at 4.00 mm.
+
+With the existing default contact walk, 3.49 mm was separated in 16 comparisons
+(0.001691 CPU s); 3.51 mm remained unresolved at subdivision depth after 430
+comparisons (0.024844 CPU s). That result is retained as unresolved. With one
+existing affine witness proposal allowed per walk, the same runs were separated
+in 16 comparisons (0.001533 CPU s) and proven penetrating in 9 (0.000882 CPU s).
+Both strict material inverses verified the interior witness at approximately
+(6, 0, 0.494) mm, in the entry and exit runs. Shared bounds per mode: 2048
+comparisons and 2 wall seconds. No source solver or physical rule changed.
+
+Regression: `tests/test_ribbon_bend_sequence_contact.py`. These are analytical
+material controls: zero independent gym layouts, native attempts or post-build
+audits. The limit is known from this geometry; the contact check does not yet
+derive a bound for an unknown route. Next isolate that translation from a contact
+fact to a constraint on the straight length, then compare sequence discovery on
+fresh complete layouts with and without early constraints.
+
+### Fixed connector early pruning control
+
+One analytical boundary-value fixture, two known sequences, and the same
+full-contact audit in both modes. A and B remain fixed at (0, 0, 0) and
+(6, 0, -5) mm, with travel directions +X and -Z. The returning sequence
+needs a 9 mm straight exit to close. A strict material witness at (6, 0, 0)
+shows that every exit continuing beyond 4 mm on that pose contains overlap.
+This is a sufficient exclusion bound, not the earliest contact location.
+The direct quarter turn uses a 1 mm exit and closes with separated material.
+
+Without the early bound: two assembled branches, 12 final-audit comparisons,
+0.001067 CPU s. With it: one assembled branch, two early pair checks plus three
+final-audit comparisons, 0.000507 CPU s. Both modes returned exactly the same
+separated route with matching ordered caps. Each mode had 2048 shared
+comparisons and two wall seconds; sampled system free was 50% before work and
+peak test command RSS was about 42 MiB. Two focused tests, Ruff and IDE checks
+passed. Timing is one observation, not a solver performance estimate.
+
+`exit_limit.py` only derives negative bounds against earlier straight runs;
+a missing witness makes no clearance claim. No production or active gym path
+uses this screen. Zero fresh gym cases, native attempts or post-build audits.
+Next test whether a discovery method can use these bounds on unseen layouts
+without preselecting the alternate sequence.
+
+### Endpoint-only gym pilot
+
+`sequence_discovery.py` derives direct and two-stage algebraic rotations from
+fixed caps, solves nonnegative straight lengths without a fixed waypoint,
+and tries ranked placements under shared caps/contact/hardware limits. The
+paired variant runs early negative straight checks before appending a run.
+The bound applies to that exact placement, not the entire rotation family.
+This is one allocation per family, not continuous bend-pose discovery.
+
+Three fresh separated-cubicle gym cases planned and numerically evaluated:
+N1 inward, N3 with 31-degree roll, and N4 outward with 47-degree roll. Both
+arms passed ordered trunk caps, self-contact and terminal proxy checks on
+3/3, with identical routes. Every selected route passed its first full audit.
+The early arm used three extra straight-pair checks per case, zero prunes;
+no fresh planning benefit was demonstrated. Solver-arm CPU 0.010767–0.024338 s,
+including source checks, within 0.4 s. Per arm: six roots, at most 128 vertices
+per root, four placements, 2048 shared pairs (32 early maximum), 512 hardware
+cells and two wall seconds. No retries. Minimum sampled system free 55%;
+local RSS at most 25104 KiB.
+
+The frozen N3 route built as one transient Fusion trunk in 0.842 s, with 152
+faces and 156.344 mm³ positive volume. One trunk attempted/built; end branches,
+native fidelity and complete post-build compliance unattempted. System free
+52% at launch; sampled Fusion RSS at most 559568 KiB. Original scratch
+graphics preserved. No production or active gym solver change. Focused
+regressions: three passed. Receipts: `artifacts/verification/sequence-gym-pilot/`.
+
+### Tight paired gym pilot
+
+Five fresh separated-cubicle cases frozen with 300% void and 160% zone depth.
+Two evaluated, two modes per case, zero native attempts or post-build audits.
+Three unattempted after the first jointly unresolved case, with no retries.
+Both modes found the identical 14.094253 mm N2 trunk on case 01. In case 02
+(N4, outward-facing, 58° roll), both modes rejected the shortest allocation
+for connector hardware intrusion. The other closing allocation had a
+51.006935 mm straight slot, with a strict overlap witness 3.595570 mm along
+the run. Early screening pruned it before assembling the rest; the late arm
+assembled it and rejected it on full self-contact. No feasible alternative
+was found in either mode. This proves transfer of early rejection on one gym
+layout and does not establish a higher solve rate.
+
+Case 02: late 919 audit comparisons, two full audits, .168891 CPU s; early
+four screening pairs + 449 audit comparisons, one full audit, .085700 CPU s.
+Case 01: 21 audit comparisons per arm, three additional early checks, .013935
+and .012348 CPU s. Both modes stayed within 0.4 s. Minimum free 47%, sampled
+local RSS <=26128 KiB. Three focused tests and Ruff/IDE passed.
+
+Scratch displays the case 01 route, actual hardware-blocked case 02 branch,
+and the other branch's recorded overlap point as a separate view (its prefix
+was not retained). No solve replay or native body. Evidence:
+`artifacts/verification/sequence-gym-tight/`.
+
+### Witnessed straight hardware sub-pass
+
+One retained case-02 branch, no fresh-layout or native credit. The strict
+witness is on logical S2, 12.5% along the run, inside the A proxy. Holding
+both caps and all four bend parameters fixed, `straight_hardware.py` checks
+whether the slot can vanish or both complete straight caps can be moved to
+one outside side of a proxy axis. The alternatives constrain the length
+solve; they do not certify all material or rule out oblique separations.
+
+One feasible allocation was found at the 128-vertex cap; the final box-axis
+side was not exhaustively enumerated. The rebuilt branch closed the ordered
+caps, passed all self-contact (166 pairs) and both proxy checks (18 cells
+besides the 12-cell witness). CPU .032366 s, wall .033750 s, 54% free at launch,
+17920 KiB peak sampled local RSS. The path grows from 56.850932 to 136.928459 mm
+(+80.077527 mm), so this proves a clearance move exists, not that fixed bends
+give a practical length or that no shorter move exists. No native or ending
+qualification. Scratch comparison overlays original orange with reallocated
+blue. Two focused tests and Ruff/IDE passed; no active solver change.
+
+### Witness-derived exit steering
+
+One retained case-02 diagnostic after the user asked to try changing the
+exit heading. At the witnessed station 4.565578 mm from S2 start, the
+closest face-directed heading with the original section's projected reach
+requires 2.498286 mm signed displacement (31.765063° turn). That is a
+prediction at a fixed run origin; both exact rotation groups were then
+re-factored through the predicted frame with fixed real connectors.
+
+The chosen orientation yielded no nonnegative closing allocation in the
+unchecked shortest-travel solve (10 vertices). The hardware-constrained
+allocation test spent the remaining 118 vertices and produced no option;
+its final side was incomplete. No new closed geometry or native attempts,
+no contact/terminal audits of a new shape and no automatic alternate turn.
+.011340 CPU s/.011341 wall, 55% free at launch, sampled RSS <=18016 KiB.
+Two focused tests and lint/format/IDE passed. The unchanged long reference
+remains the only named-clear branch from this case. Clearance aiming alone
+did not preserve reachability; use both constraints in choosing the heading
+before proposing more geometry. Receipts: `sequence-gym-tight/exit-steering-*.json`.
+
+### Fixed-angle minimum movement
+
+Reverted the experiment to the original case-02 orange route. No steering
+angle, crease, radius, fold order or connector pose changed. The fixed
+closure equations leave two straight-travel freedoms. Minimized the largest
+rigid bend displacement, with total length used on ties. The conservative
+straight enclosure and finite box admit 30 directed separating sides,
+including edge cross-products, plus absent S2. Checked 51 boundary lines;
+the planning enclosure uses a 0.01 mm stand-off on its separating axis.
+
+The smallest-movement enclosure option was also the first full audit pass:
+73.080194 mm total versus 56.850932 mm blocked original and 136.928459 mm
+prior clear reallocation. Actual bend moves 0/3.441524/3.267079/4.931647 mm.
+Ordered caps, self-contact (154 pairs) and both connector proxies (42 cells)
+passed. CPU .027430 s, wall .028960 s, 56% free at launch, RSS <=18672 KiB.
+This is the minimum of the checked enclosure model, not an unrestricted
+minimum for the lobed profile or the shortest possible ribbon. One retained
+case, zero fresh layouts or native builds. Scratch overlay uses original
+orange, new blue and fixed green boxes. Receipts in `sequence-gym-tight/`
+and `sequence-minimum-display/`; exact executed source archived before formatting.
+
+### Measure correction at the offending straight
+
+Same retained case and fixed bends. Minimized the larger displacement at the
+two caps of S2 and bounded every bend by the previous clear route's
+4.931647 mm maximum shift. Straight fractional-station displacement is affine
+between its cap displacements. The remote guard clips the existing planar
+boundary searches with centered quadratic bounds. No angular changes,
+added budgets, native attempts or fresh cases.
+
+A setup path typo stopped before any allocation; corrected only the input
+path. The one measured solve considered 31 separating alternatives and
+51 lines. It returned the exact same 73.080194 mm route as the whole-route
+objective. Local S2 movement 3.441524 mm, max bend movement 4.931647 mm,
+added cable 16.229262 mm. Same cap/self-contact/both hardware checks pass
+(154 pairs, 42 hardware cells after the original 12 witness cells).
+.025337 CPU s/.026571 wall; 53% free at launch, RSS <=18416 KiB.
+Three focused tests, including an analytical case where a remote bend bound
+changes the local optimum. No improvement demonstrated on this fixture; it
+does distinguish the local correction from remote movement. Viewer still
+shows the identical route. Receipts: `sequence-gym-tight/feature-shift-*.json`.
+
+### Fresh feature-movement comparison
+
+Five tight separated-cubicle layouts frozen. First fresh case evaluated,
+four unattempted under the frozen first-unresolved stop, zero native or
+whole-ribbon qualification. The first N4 case had no accepted discovery
+route; the retained S2 witness was inside A. The whole-route reallocation
+passed named checks (154 added pairs, 48 added hardware cells), with
+73.441710 mm total / +16.487281 mm cable, 3.470260 mm local S2 movement and
+5.030407 mm maximum bend movement.
+
+The local mode considered the same 31 alternatives and 51 boundary lines
+but returned no option at that exact 5.030407 mm bound. The checked whole-
+route solution is already a feasible incumbent for this problem, so this
+cannot be a geometric infeasibility result. The precise arithmetic failure
+is unisolated. Preserve the original local outcome, then test retention of
+the checked incumbent and boundary handling before a new frozen cohort.
+Discovery .153922 CPU s; whole .021998; local .001008 with no audit.
+Min free 54%, RSS <=26832 KiB; four focused tests passed. No retries or
+production change. Receipts: `sequence-feature-cohort/`.
+
+### Retain the verified route and protect the opposite connector
+
+`feature_refinement.py` begins with a checked immutable incumbent. A
+local trial replaces it only after a smaller local shift and a fresh cap,
+self-contact and both-hardware certificate. When a shorter local trial
+witnesses an opposite-box collision on a matching straight, one additional
+solve keeps the original separator and adds the verified incumbent's
+opposite separator. Same 61 boundary-line and four-audit pools; no new
+angular variables or fallback geometry. If the second straight or a
+reference separator is unsupported, retain the audited route.
+
+An analytical two-box control puts the single-box correction inside the
+second box and independently checks that the coupled allocation clears both.
+Separate analytical retention test checks identical incumbent identity and
+zero duplicate audits. Five focused tests passed.
+
+Fresh follow-up: five layouts evaluated, zero native/complete qualification.
+Two passed trunk discovery without a supported hit; two had unresolved
+discovery (N5 contact proof unresolved; crossed N3 self-penetration), and no
+matching connector-straight witness. The N4 connector-hit route passed after
+whole-route reallocation at 73.427548 mm, 3.453779 mm local and 4.980148 mm
+maximum bend shift. Local refinement kept the exact verified route (no
+smaller option, no repeat audit), .001451 CPU s. Discovery .156421 CPU s and
+whole correction .023099 CPU s for that layout. No selected geometry improved
+and opposite-connector recovery was not triggered in the gym. Min sampled
+free 54%, RSS <=27056 KiB; no source promotion. Receipts:
+`artifacts/verification/sequence-feature-retention/`.
+
+### Cycle until opposite-connector activation
+
+Requested trigger search: 64 fresh tight outward/crossed gym layouts,
+unchanged solver, no retries. All 64 evaluated within 6.845 s aggregate;
+zero trigger invocations, no hard stops, zero native attempts. The normal
+planner found 23 routes passing the named trunk checks. Seventeen cases
+presented an eligible straight hardware witness; 13 had a verified
+whole-route correction and reached local refinement. Four lacked a
+verified incumbent. The local optimizer returned six allocation options
+in total but none strictly improved the incumbent's local movement, so
+zero fresh local trials reached the full audit. The block was before
+opposite-connector checking, not evidence that B could never collide.
+Max discovery/correction/local CPU .281904/.106176/.001482 s; min free
+52%, RSS <=39680 KiB. Ruff and IDE clean. Receipts:
+`artifacts/verification/sequence-connector-trigger/`.
+
+### Broader activation search
+
+256 new outward/crossed gym layouts frozen with varying spacing, both rolls,
+diameter and N1–8. First opposite-connector invocation at case 231 (N4,
+1.5 mm diameter, A roll 76°, B roll 74°), then stopped: 231 evaluated and
+25 unattempted. Thirty-two supported straight hits, 23 verified incumbents,
+and two cases that audited a strictly smaller local option. One invoked the
+opposite-connector solve and selected an improved route after two hardware
+rejections. The receipt establishes activation and later improvement; it
+does not identify which candidate came from the coupled solve.
+
+Case 231 local movement 1.733010 → 1.402576 mm, maximum bend shift stayed
+1.733010 mm, length 91.928792 → 91.665620 mm. Same ordered caps, self-contact
+and both hardware checks passed. Discovery/whole/local CPU
+.161093/.089158/.066945 s. Aggregate wall 18.519 s, min free 49%, peak sampled
+RSS 78752 KiB. No native construction, endings or complete-ribbon credit.
+Receipts: `artifacts/verification/sequence-connector-trigger-broad/`.
+
+### Second activation search
+
+Same broad recipe and unchanged solver on 256 newly reserved distinct
+inputs. All evaluated; no second opposite-connector invocation. 34
+supported straight hits, 25 verified incumbents, nine without a verified
+correction. Two local full audits rejected hardware intrusion; the
+opposite-box correction did not activate. No fresh native attempts.
+Wall 19.934 s, min free 47%, max RSS 78304 KiB. Max per-stage CPU
+.352718 discovery/.171531 whole/.113517 local. Case 231 display unchanged.
+Receipts: `artifacts/verification/sequence-connector-trigger-second/`.
+
+### Second observed activation
+
+Two unchanged-recipe reservations: the first new cohort evaluated 256
+without activation (38 eligible straight hits, 25 verified incumbents,
+three local hardware rejections); the next stopped at its second layout,
+crossed N1. Total 258 additional evaluated, 254 unattempted, no retries or
+native attempts. Crossed N1 triggered opposite-box protection and finished
+with a route passing the same audits. Local displacement and max bend shift
+both 9.978593 → 8.299533 mm; full length 64.021700 → 58.660558 mm versus
+32.160640 mm blocked original. Local .135013 CPU s, prior whole .139540;
+discovery .077861. Three local hardware rejections preceded the passing
+choice. As before, the aggregate log does not uniquely identify which
+candidate came from the coupled solve. Aggregate cohort walls 20.372 s and
+3.397 s, minimum free 51%, max RSS 78096 KiB. The second result is shown
+in the scratch project (purple whole, cyan improved, green exact boxes);
+no missing rejected geometry was reconstructed. Receipts:
+`sequence-connector-trigger-third/`, `sequence-connector-trigger-fourth/`,
+and `sequence-trigger-second-display/` under `artifacts/verification/`.
+
+### Replay of all 54 archived campaign failures
+
+User-authorized selected rerun of all 54 original 3368 failures, one immutable
+attempt each, exact archived targets. Experimental early-overlap planning and
+fixed-angle hardware/local repair first; maintained advisory tiny-face path
+only if unresolved. The original complete ending and longitudinal numerical
+checks run under the same 10 s case watchdog. The maintained fallback uses
+its ordinary current limits, not the original selective .8 CPU/6-action
+exception. Zero native attempts, complete physical qualification, or fresh
+credit; original 2100 first-attempt results unchanged.
+
+31/54 numerical recoveries: 20 experimental discovery, eight fixed-angle
+repair, three advisory fallback. All six previous native-support category
+recoveries preserved; 25 additional recoveries. Remaining 21 unresolved
+trunks and two wall stops. Early screening pruned 23 placements across 19
+cases; zero opposite-connector invocations. Eight advisory warnings across
+five cases; no merge-safe optional texture validation. Total 125.974 s wall,
+121.016 CPU s, min sampled 57% system free, 113600 KiB sampled RSS; 965
+sources pinned. Five focused tests and adapter Ruff/IDE passed. Per-case
+reports under `artifacts/verification/replay-original-54/`.
+
+### Fresh 2,100-layout benchmark — completed
+
+User requested a new first-attempt tally. Reserved 2,100 unique layouts and
+21 fresh seeds before the first solve. Same original broad random population
+and numerical pass criterion (trunk, every ending, and the longitudinal
+material bound), with the exact frozen combined constructor from the
+54-case replay. No native/full physical credit, retries or tuning.
+
+All 2,100 started and collected: 2,021 numerical passes (96.24%), 76 unresolved
+trunks, two case wall stops and one material span stop. Original first attempt:
+2,046/2,100 (97.43%). Difference −25 passes / −1.19 percentage points. Methods
+selected: 1,133 experimental discovery passes, 125 fixed-angle repair passes,
+763 advisory fallback passes of 842 fallback layouts. Early screen pruned
+645 placements across 471 layouts. Selection into fallback and the historical
+deferred recovery budget difference rule out attributing the rate change to
+one method in isolation. Zero native attempts, no retries or hard stop.
+
+Wall 6,157.833 s, CPU 5,975.550 s, min observed free 29%, maximum sampled
+process RSS 111184 KiB. The original fixed 10 s per-case/21-batch scope held.
+Authority: `artifacts/verification/fresh-combined-2100/` plan, progress,
+21 batch reviews and final summary. All archived results preserved.
+
+### Matched advisory-only comparison
+
+The completed benchmark supplies the combined outcome for 79 failures and
+one deterministic passing control per batch (21 controls). Replayed just
+the advisory constructor on identical archived target bytes, using the
+same constructor, advisory gate, 10 s case watchdog and current deferred
+recovery limits as the combined fallback. No retries, fresh credit, native
+attempts, or full physical checks. All 100 paired in 156.487 s; min free
+48%, peak RSS 113232 KiB. Results: 20 both pass, 75 neither, four advisory
+only (576, 890, 1372, 2071), one combined only (1614; first experimental
+discovery). Enriched sample is not an overall rate estimate.
+
+Combined fallback on all four advisory-only cases ended deferred construction
+at `phase_budget` (.400053–.427826 CPU s); advisory alone accepted that stage
+in .326825–.394315 CPU s. All finished their combined attempts below one
+second elapsed; the 10 s watchdog did not cause these misses. Three consumed
+the combined 2048-pair pool; case 890 used 660 pairs in both runs and crossed
+the CPU boundary. The journals show stage sensitivity and different paths,
+not uniquely whether preprocessing, timing variability, or approach selection
+caused it. Historic .8 CPU/6-action exception remains a separate difference.
+Receipts: `artifacts/verification/fresh-2100-paired/`.

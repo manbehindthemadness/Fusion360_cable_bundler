@@ -1340,12 +1340,11 @@ below predate this correction.
 
 `Hardware.create(targets, start_dimensions, end_dimensions)` accepts explicit
 width, height, depth and side/back clearance in millimeters. Scalable trial
-defaults use joined profile width `W=(N+0.2)D`, proxy width `W+2D`, height `3D`,
-depth `W` and clearance `D/4`. These are declared assumptions, not real hardware
-dimensions or values fitted to successful routes. Clearance expands a rectangular
-envelope on the sides and back, with its mating plane fixed; this is not a
-Euclidean offset. Finite depth is essential: crossing the infinite terminal plane
-elsewhere is not automatically a collision.
+defaults use joined profile width `W=(N+0.2)D` and ribbon height `D`. The occupied
+envelope is `W+2D` wide, `2D` high and `W` deep, with zero added clearance.
+Historical trials below used height `3D` and clearance `D/4`. Explicit clearance
+expands the sides and back of the box with its mating plane fixed. Collision
+checks use the finite box behind the mating plane.
 
 `check.inspect` encloses the full joined lobed profile and thickness against both
 boxes using the existing analytic material interval projections. A strict interior
